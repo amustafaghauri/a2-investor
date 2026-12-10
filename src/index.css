@@ -1,0 +1,149 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------
+   THE A2 INVESTOR — design tokens
+   "Bloomberg Terminal meets modern fintech". Every colour is a strict
+   hex token (never Tailwind's default palette) so that html-to-image
+   PNG exports serialise clean, universally-supported colour values.
+   ------------------------------------------------------------------ */
+@theme {
+  --color-canvas: #090b0e; /* Deep Obsidian — app background */
+  --color-panel: #11141b; /* Elevated Charcoal — sidebar / cards */
+  --color-inset: #181c26; /* Slate Surface — inputs / table rows */
+  --color-edge: #242a38; /* Subtle Borders & Dividers */
+  --color-ink: #f8fafc; /* Crisp Off-White — primary text */
+  --color-steel: #8a94a6; /* Cool Steel Gray — muted text */
+  --color-mint: #00e676; /* Electric Mint Green — gains / accent */
+  --color-coral: #ff4d4d; /* Coral Crimson — losses */
+  --color-bench: #64748b; /* Muted Slate — benchmark line */
+
+  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace,
+    'SFMono-Regular', monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: rgba(0, 230, 118, 0.22);
+    color: var(--color-ink);
+  }
+
+  input,
+  select,
+  button,
+  textarea {
+    font-family: inherit;
+  }
+
+  input[type='number']::-webkit-outer-spin-button,
+  input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type='number'] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Utilities
+   ------------------------------------------------------------------ */
+
+/* Financial figures: JetBrains Mono + tabular numerals so every
+   column aligns vertically to the pixel. */
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+.glow-mint {
+  box-shadow: 0 0 24px rgba(0, 230, 118, 0.15);
+}
+
+.glow-mint-strong {
+  box-shadow: 0 0 32px rgba(0, 230, 118, 0.28);
+}
+
+.glass {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, rgba(255, 255, 255, 0) 100%),
+    var(--color-panel);
+}
+
+.hairline {
+  border: 1px solid var(--color-edge);
+}
+
+/* Dark scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2c3446 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #2c3446;
+  border-radius: 999px;
+  border: 2px solid var(--color-canvas);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #3a4459;
+}
+
+/* Focus ring */
+.focus-ring:focus-visible {
+  outline: 2px solid rgba(0, 230, 118, 0.65);
+  outline-offset: 1px;
+}
+
+/* Subtle top-glow used on hero panels */
+.aura {
+  position: relative;
+  isolation: isolate;
+}
+
+.aura::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    120% 100% at 12% 0%,
+    rgba(0, 230, 118, 0.09) 0%,
+    rgba(0, 230, 118, 0) 62%
+  );
+}
