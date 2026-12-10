@@ -14,6 +14,8 @@ videos and Shorts — all without a single network call.
 
 ## Quick start
 
+**Live:** https://amustafaghauri.github.io/a2-investor/
+
 ```bash
 npm install
 npm run dev        # http://localhost:5173 (auto-increments if that port is taken)
@@ -23,10 +25,29 @@ npm run dev        # http://localhost:5173 (auto-increments if that port is take
 | --- | --- |
 | `npm run dev` | Start the studio with hot reload |
 | `npm run build` | Typecheck + production build into `dist/` |
+| `npm run deploy` | Build and publish `dist/` to the `gh-pages` branch (GitHub Pages) |
 | `npm run preview` | Serve the production build |
 | `npm run test` | Run the math + persistence test suite (44 tests) |
 | `npm run typecheck` | TypeScript only (`tsc -b`) |
 | `npm run lint` | oxlint |
+
+### Deploying changes
+
+`npm run deploy` is all you need: it runs the full typecheck + test + build gate,
+then publishes the output to the `gh-pages` branch from a scratch clone, so
+`main` stays source-only and `gh-pages` stays build-output-only. GitHub Pages
+serves the branch at the URL above — no token scopes beyond ordinary push
+access are required.
+
+`base` is set to `./` in `vite.config.ts`, so the same build runs from a root
+domain, a project subpath like GitHub Pages, or straight off the filesystem.
+
+### Where your data lives
+
+The deployed app stores nothing on GitHub. Every index, score and weekly close
+is written to **your browser's** `localStorage` under `a2_investor_studio_v1`,
+which means each device keeps its own copy. Use **Export JSON** on one device
+and **Import JSON** on another to move a studio between them.
 
 The studio seeds itself on first load with **The Fauji Index (Pilot v1.0)** — 5 PSX
 constituents and 4 logged weekly closes — so every chart, table and export card renders
